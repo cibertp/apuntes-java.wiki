@@ -1,0 +1,48 @@
+
+package BaseDeDatos;
+
+import java.sql.Connection;
+
+import java.sql.DriverManager;
+
+import java.sql.JDBCType;
+
+import java.sql.ResultSet;
+
+import java.sql.Statement;
+
+/**
+ *
+ * @author melan
+ */
+
+public class IntroducionAjdbc {
+    
+    public static void main(String[] args) {
+        String url="jdbc:mysql://localhost/jdbc_mysql";
+        try {
+            Class.forName("com.mysql.jdbc.Driver");
+//cybbt es el nombre de base dato cybbt2018 contraseña
+
+            Connection cn= DriverManager.getConnection(url,"cybbt","cybbt2018");
+
+            
+            Statement st = cn.createStatement();
+            
+            String sql="select * from persona ";
+            ResultSet rs= st.executeQuery(sql);
+            System.out.println(rs);
+            while (rs.next()) {                
+                System.out.println("el ide es"+ rs.getInt(1));
+                System.out.println("el nombre es :"+ rs.getString(2));
+                System.out.println("el apellido es :"+ rs.getString(3));
+                
+            }
+            rs.close();
+            st.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    
+}
